@@ -7,7 +7,7 @@ import { ApptBadge, CancelModal, RescheduleModal } from "@/features/appointments
 import { fmtMoney } from "@/lib/format";
 import { downloadIcs, downloadPdf } from "@/lib/pdf";
 import { useNow, usePatient, useT } from "@/lib/store";
-import { MONTHS_NOM, WD, WEEK_ORDER, addDays, addMonths, dayKey, dow, fmtDate, fmtDay, fmtTime, fmtWeekday, weekStart } from "@/lib/time";
+import { MONTHS_NOM, WD, WEEK_ORDER, addDays, monthStart, dayKey, dow, fmtDate, fmtDay, fmtTime, fmtWeekday, weekStart } from "@/lib/time";
 import type { Appointment } from "@/services";
 
 export default function P() { return <Suspense><Appointments /></Suspense>; }
@@ -18,10 +18,10 @@ function Appointments() {
   const { run } = useAction();
   const [view, setView] = useState<"month" | "week" | "day">("month"), [cur, setCur] = useState(today);
   const [openId, setOpenId] = useState(useSearchParams().get("id") ?? ""), [move, setMove] = useState<Appointment | null>(null), [drop, setDrop] = useState<Appointment | null>(null);
-  const shift = (n: number) => setCur(view === "month" ? addMonths(cur, n) : addDays(cur, view === "week" ? n * 7 : n));
+  const shift = (n: number) => setCur(view === "month" ? monthStart(cur, n) : addDays(cur, view === "week" ? n * 7 : n));
   const [y, m] = cur.split("-").map(Number);
   const first = `${cur.slice(0, 7)}-01`, start = view === "month" ? weekStart(first) : view === "week" ? weekStart(cur) : cur;
-  const last = addDays(addMonths(first, 1), -1);
+  const last = addDays(monthStart(first, 1), -1);
   const cells = view === "month" ? Math.ceil((((dow(first) + 6) % 7) + Number(last.slice(8))) / 7) * 7 : 7;
   const days = Array.from({ length: cells }, (_, i) => addDays(start, i));
   const on = (d: string) => p.appointments.filter((a) => dayKey(a.at) === d && a.status !== "cancelled").sort((a, b) => a.at.localeCompare(b.at));
@@ -30,7 +30,7 @@ function Appointments() {
   const list = [...sorted.filter((a) => a.status === "upcoming"), ...sorted.filter((a) => a.status !== "upcoming").reverse()];
   const place = (a: Appointment) => a.kind === "video" ? <><Video className="size-3.5" />{t("Video qabul", "Видеоприем", "Video visit")}</> : <><MapPin className="size-3.5" />{p.clinic.address}</>;
   const chip = (a: Appointment, full?: boolean) => (
-    <button key={a.id} type="button" onClick={() => setOpenId(a.id)} title={p.doctor(a.doctorId).name} className={cx("block w-full truncate rounded-md px-1.5 py-1 text-left text-[11px] font-semibold", a.status === "upcoming" ? "bg-primary text-white" : "bg-mutebg text-mute", full && "rounded-xl px-4 py-3 text-sm")}>{fmtTime(a.at)}{full && ` · ${p.doctor(a.doctorId).name}`}</button>
+    <button key={a.id} type="button" onClick={() => setOpenId(a.id)} title={p.doctor(a.doctorId).name} className={cx("block w-full truncate rounded-md py-1 text-center text-[10px] font-semibold sm:px-1.5 sm:text-left sm:text-[11px]", a.status === "upcoming" ? "bg-primary text-white" : "bg-mutebg text-mute", full && "rounded-xl px-4 py-3 text-left text-sm sm:px-4 sm:text-sm")}>{fmtTime(a.at)}{full && ` · ${p.doctor(a.doctorId).name}`}</button>
   );
   const a = p.appointments.find((x) => x.id === openId), d = a && p.doctor(a.doctorId);
   const live = a?.status === "upcoming" && Date.parse(a.at) > now;
@@ -38,7 +38,7 @@ function Appointments() {
   return (
     <Page title={t("Qabullar", "Приемы", "Appointments")} sub={t("Tashriflar va video qabullar", "Визиты и видеоприемы", "Manage visits, video consults, and scheduling")} action={<LinkBtn href="/appointments/book"><Plus className="size-4" />{t("Qabulga yozilish", "Записаться", "Book appointment")}</LinkBtn>}>
       <div className="mb-5"><Pills label={t("Ko‘rinish", "Вид", "View")} value={view} onChange={setView} items={[["month", t("Oy", "Месяц", "Month")], ["week", t("Hafta", "Неделя", "Week")], ["day", t("Kun", "День", "Day")]]} /></div>
-      <div className="grid items-start gap-6 xl:grid-cols-[1.4fr_1fr]">
+      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[1.4fr_1fr]">
         <Card className="p-3 sm:p-6">
           <div className="mb-4 flex items-center justify-between">
             <button type="button" onClick={() => shift(-1)} aria-label={t("Oldingi", "Назад", "Previous")} className="grid size-11 place-items-center rounded-xl hover:bg-soft"><ChevronLeft className="size-4" /></button>

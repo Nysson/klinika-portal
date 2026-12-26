@@ -82,7 +82,7 @@ export default function Dashboard() {
         </section>
       )}
 
-      <div className="grid gap-6 xl:grid-cols-[2fr_1fr]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[2fr_1fr]">
         <Card title={t("Oxirgi tahlillar", "Последние анализы", "Recent test results")} action={more("/labs", t("Hammasi", "Все", "All results"))}>
           <div className="space-y-3">
             {[...p.labs].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 3).map((r) => (

@@ -18,7 +18,7 @@ export default function Settings() {
   const leave = () => { setSession(null); router.replace("/login"); };
   return (
     <Page width="max-w-4xl" title={t("Sozlamalar", "Настройки", "Settings")}>
-      <div className="grid items-start gap-5 md:grid-cols-2">
+      <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-2">
         <Card title={t("Profil", "Профиль", "Profile")}>
           <form key={p.me.id} className="space-y-4" onSubmit={(e) => { e.preventDefault(); const f = new FormData(e.currentTarget); void run(() => api.savePatient({ id: p.me.id, name: String(f.get("n")).trim(), birth: String(f.get("b")), heightCm: Number(f.get("h")) || 0, allergies: String(f.get("a")) }), t("Saqlandi", "Сохранено", "Saved")); }}>
             <Input name="n" required minLength={3} defaultValue={p.me.name} label={t("Ism va familiya", "Имя и фамилия", "Full name")} />

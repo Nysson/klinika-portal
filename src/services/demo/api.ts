@@ -26,7 +26,7 @@ function notify(db: Snapshot, patientId: string, type: NoticeType, title: L3, bo
   if (sms && prefs.sms[type]) {
     const text = db.templates[sms][prefs.lang]
       .replaceAll("{clinic}", db.clinic.name).replaceAll("{date}", at ? fmtDate(at) : "").replaceAll("{time}", at ? fmtTime(at) : "")
-      .replaceAll("{link}", `klinika.uz/t/${Math.random().toString(36).slice(2, 6)}`);
+      .replaceAll("{link}", `portal.example/t/${Math.random().toString(36).slice(2, 6)}`);
     db.sms.unshift({ id: uid("s"), phone: p.phone, key: sms, text, at: iso() });
   }
 }

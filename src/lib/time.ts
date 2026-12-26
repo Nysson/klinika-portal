@@ -36,9 +36,16 @@ export const dayKey = (iso: string | number) => {
 };
 export const makeIso = (day: string, hm: string) => new Date(`${day}T${hm}:00+05:00`).toISOString();
 export const addDays = (day: string, n: number) => new Date(Date.parse(day + "T00:00:00Z") + n * DAY).toISOString().slice(0, 10);
-export const addMonths = (day: string, n: number) => {
+/** n oy keyingi (oldingi) oyning 1-kuni */
+export const monthStart = (day: string, n: number) => {
   const [y, m] = day.split("-").map(Number);
   return new Date(Date.UTC(y, m - 1 + n, 1)).toISOString().slice(0, 10);
+};
+/** Oy qo'shadi. 31-kun qisqa oyga tushsa, o'sha oyning oxirgi kuni bo'ladi. */
+export const addMonths = (day: string, n: number) => {
+  const [y, m, d] = day.split("-").map(Number);
+  const last = new Date(Date.UTC(y, m + n, 0)).getUTCDate();
+  return new Date(Date.UTC(y, m - 1 + n, Math.min(d, last))).toISOString().slice(0, 10);
 };
 export const dow = (day: string) => new Date(day + "T00:00:00Z").getUTCDay();
 export const weekStart = (day: string) => addDays(day, -((dow(day) + 6) % 7));

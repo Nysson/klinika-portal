@@ -16,7 +16,7 @@ export default function Doctors() {
   return (
     <Page title={t("Shifokorlar", "Врачи", "Doctors")} sub={t(`${p.clinic.name} shifokorlari`, `Врачи: ${p.clinic.name}`, `Your care team at ${p.clinic.name}`)} action={<LinkBtn href="/appointments/book">{t("Qabulga yozilish", "Записаться", "Book with a doctor")}</LinkBtn>}>
       <div className="mb-5 grid items-end gap-3 sm:grid-cols-[1fr_240px]"><SearchInput value={q} onChange={setQ} placeholder={t("Ism yoki bo‘lim", "Имя или отделение", "Name or department")} /><Select label={t("Bo‘lim", "Отделение", "Department")} value={dep} onChange={(e) => setDep(e.target.value)}><option value="">{t("Hamma bo‘limlar", "Все отделения", "All departments")}</option>{p.departments.filter((d) => d.active).map((d) => <option key={d.id} value={d.id}>{l(d.name)}</option>)}</Select></div>
-      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
         {list.map((d) => {
           const s = nextSlot(d, p.busy, now), soon = s && Date.parse(s) - now < 2 * DAY;
           return (

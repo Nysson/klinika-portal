@@ -18,7 +18,7 @@ export default function Labs() {
   return (
     <Page width="max-w-[1100px]" title={t("Tahlillar", "Анализы", "Lab results")} sub={t("Ochilmaguncha natijani bemor ko‘rmaydi", "Пациент не видит результат, пока вы его не откроете", "Patients see a result only after you release it")} action={<Button onClick={() => setAdd(true)}><Plus className="size-4" />{t("Natija kiritish", "Внести результат", "Add result")}</Button>}>
       <div className="mb-5"><Pills label={t("Holat", "Статус", "Status")} value={f} onChange={setF} items={[["new", `${t("Ochilmagan", "Не открыты", "To release")} (${wait.length})`], ["done", t("Ochilgan", "Открыты", "Released")]]} /></div>
-      <div className="grid gap-5 md:grid-cols-2">{list.map((r) => <Item key={r.id} r={r} name={p.person(r.patientId).name} />)}</div>
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">{list.map((r) => <Item key={r.id} r={r} name={p.person(r.patientId).name} />)}</div>
       {!list.length && <Card><Empty icon={FlaskConical} title={t("Hammasi ko‘rib chiqilgan", "Все просмотрено", "All reviewed")} /></Card>}
       <LabForm key={String(add)} open={add} onClose={() => setAdd(false)} doctorId={p.session.userId} />
     </Page>

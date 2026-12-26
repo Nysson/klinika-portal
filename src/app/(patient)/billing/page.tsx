@@ -28,7 +28,7 @@ export default function Billing() {
         {stat(t("Sug‘urta to‘lagan", "Оплатила страховая", "Insurance paid"), sum("insurance"), t("Shu yil", "В этом году", "This year"))}
         {stat(t("Bemor ulushi", "Доля пациента", "Patient responsibility"), sum("due"), t("Shu yil, to‘langani bilan", "В этом году, включая оплаченное", "This year, including paid"))}
       </div>
-      <div className="grid items-start gap-6 lg:grid-cols-[1.5fr_1fr]">
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[1.5fr_1fr]">
         <div className="space-y-6">
           <Card title={t("Hisoblar", "Счета", "Invoices")}>
             <div className="space-y-3">{inv.map((i) => (

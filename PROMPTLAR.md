@@ -1,5 +1,7 @@
 # Promptlar
 
+> **Holat:** 1-12 promptlar bajarilgan, demo tayyor. Ular tarix uchun qoldirildi, qayta yuborish shart emas. Ishlatilgan texnologiya `CLAUDE.md` da yozilgan, `/ui-kit` sahifasi qilinmagan. Keyingisi: 13-prompt (server va baza).
+
 ## Qanday ishlatiladi
 
 1. Yangi bo'sh GitHub repo oching. Maktab sayti reposiga qo'shmang, bu alohida loyiha.

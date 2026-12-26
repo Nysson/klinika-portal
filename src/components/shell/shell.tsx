@@ -86,7 +86,7 @@ function Frame({ role, children }: { role: Role; children: ReactNode }) {
         <header className="sticky top-0 z-20 flex h-16 items-center gap-2 border-b border-line bg-white/92 px-4 backdrop-blur-md lg:h-18 lg:gap-3 lg:px-6">
           <div className="flex-1 lg:hidden"><Brand role={role} compact /></div>
           {role === "patient" && (
-            <button type="button" onClick={() => setModal("search")} aria-label={t("Qidirish", "Поиск", "Search")} className="grid size-11 place-items-center rounded-xl text-ink3 lg:mx-auto lg:flex lg:w-full lg:max-w-[576px] lg:justify-start lg:gap-3 lg:border lg:border-line lg:bg-[#f9fafb] lg:px-4 lg:text-sm">
+            <button type="button" onClick={() => setModal("search")} aria-label={t("Qidirish", "Поиск", "Search")} className="grid size-11 min-w-0 place-items-center rounded-xl text-ink3 lg:mx-auto lg:flex lg:w-full lg:max-w-[576px] lg:justify-start lg:gap-3 lg:border lg:border-line lg:bg-[#f9fafb] lg:px-4 lg:text-sm">
               <Search className="size-[18px] shrink-0" /><span className="hidden truncate lg:inline">{t("Qabul, shifokor, tahlil qidiring...", "Поиск приемов, врачей, анализов...", "Search appointments, doctors, records...")}</span>
               <kbd className="ml-auto hidden rounded-md border border-line2 px-1.5 font-mono text-[11px] xl:inline">Ctrl K</kbd>
             </button>
@@ -96,7 +96,7 @@ function Frame({ role, children }: { role: Role; children: ReactNode }) {
             <>
               <button type="button" onClick={() => setModal("sos")} className="flex h-11 shrink-0 items-center gap-2 rounded-xl bg-[#fef2f2] px-3 text-sm font-semibold text-[#c10007] hover:bg-[#fee2e2]"><Phone className="size-4" /><span className="max-sm:hidden">{t("Shoshilinch", "Экстренно", "Emergency")}</span><span className="sm:hidden">103</span></button>
               <NoticeBell count={badges.notices} />
-              <Link href="/settings" className="hidden h-12 shrink-0 items-center gap-2.5 rounded-2xl border border-line bg-white pr-3 pl-1.5 hover:border-primary/40 lg:flex"><Avatar name={me} className="size-8 text-xs" /><span className="leading-tight"><span className="block text-sm font-semibold">{me.split(" ")[0]}</span><span className="block text-xs text-ink3">{roleName}</span></span></Link>
+              <Link href="/settings" className="hidden h-12 shrink-0 items-center gap-2.5 rounded-2xl border border-line bg-white px-1.5 hover:border-primary/40 lg:flex xl:pr-3"><Avatar name={me} className="size-8 text-xs" /><span className="leading-tight max-xl:hidden"><span className="block text-sm font-semibold">{me.split(" ")[0]}</span><span className="block text-xs text-ink3">{roleName}</span></span></Link>
             </>
           )}
           {role !== "patient" && <div className="flex items-center gap-2.5"><Avatar name={me} className="size-9 text-xs" /><span className="leading-tight max-sm:hidden"><span className="block text-sm font-semibold">{me}</span><span className="block text-xs text-ink3">{roleName}</span></span></div>}

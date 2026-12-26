@@ -1,7 +1,7 @@
 import { defaultClinic } from "@/config/clinic";
 import { freeSlots } from "@/lib/domain";
 import { som } from "@/lib/format";
-import { addDays, addMonths, dayKey, makeIso } from "@/lib/time";
+import { addDays, monthStart, dayKey, makeIso } from "@/lib/time";
 import type { Appointment, Doctor, FileRef, Invoice, L3, Patient, Prefs, Snapshot, WeekHours } from "../types";
 
 export const ACCOUNT = "p1";
@@ -136,7 +136,11 @@ export function buildSeed(now: number): Snapshot {
   add("p1", "d2", ago(180, "12:00"), { reason: R.heart, status: "completed" });
   add("p4", "d1", future("d1", 3, "10:00"), { reason: R.follow });
   // Shifokorning bugungi va yaqin kunlardagi boshqa qabullari
-  for (const [p, n, hm, r] of [["p5", 0, "15:00", "pain"], ["p6", 0, "16:00", "follow"], ["p7", 1, "09:30", "annual"], ["p8", 1, "11:00", "pain"], ["p9", 2, "10:00", "follow"]] as const)
+  const d1 = doctors.find((x) => x.id === "d1")!.hours[new Date(today + "T00:00:00Z").getUTCDay()];
+  const [h1, h2] = !d1 || d1[1] > "16:30" ? ["15:00", "16:00"] : ["10:00", "11:00"];
+  add("p5", "d1", makeIso(today, h1), { reason: R.pain });
+  add("p6", "d1", makeIso(today, h2), { reason: R.follow });
+  for (const [p, n, hm, r] of [["p7", 1, "09:30", "annual"], ["p8", 1, "11:00", "pain"], ["p9", 2, "10:00", "follow"]] as const)
     add(p, "d1", future("d1", n, hm), { reason: R[r], online: p !== "p9" });
   // Statistika uchun o'tgan 60 kun
   for (let i = 1, k = 0; i <= 60; i++) {
@@ -166,7 +170,7 @@ export function buildSeed(now: number): Snapshot {
   // Oxirgi 6 oy ko'rsatkichlari
   const S = { sys: [124, 122, 120, 119, 121, 118], dia: [80, 78, 77, 76, 78, 76], w: [66.2, 65.8, 65.3, 64.9, 64.9, 64.4], pulse: [72, 70, 71, 69, 69, 68], g: [5.4, 5.7, 5.3, 5.4, 5.2, 5.3], c: [5.2, 5.1, 5.0, 4.9, 4.8, 4.7], ldl: [3.4, 3.3, 3.3, 3.2, 3.2, 3.1], hdl: [1.4, 1.4, 1.5, 1.5, 1.5, 1.6] };
   const vitals: Snapshot["vitals"] = S.sys.map((sys, i) => ({
-    patientId: "p1", at: i === 5 ? ago(14) : makeIso(addDays(addMonths(today, i - 5), 9), "10:00"), sys, dia: S.dia[i], weight: S.w[i], pulse: S.pulse[i], glucose: S.g[i], chol: S.c[i], ldl: S.ldl[i], hdl: S.hdl[i],
+    patientId: "p1", at: i === 5 ? ago(14) : makeIso(addDays(monthStart(today, i - 5), 9), "10:00"), sys, dia: S.dia[i], weight: S.w[i], pulse: S.pulse[i], glucose: S.g[i], chol: S.c[i], ldl: S.ldl[i], hdl: S.hdl[i],
   }));
   for (const [pid, w, sys, dia] of [["p2", 29, 98, 62], ["p3", 21.5, 95, 60], ["p4", 71, 138, 84]] as const)
     vitals.push({ patientId: pid, at: ago(25), sys, dia, weight: w, pulse: pid === "p4" ? 74 : 88, glucose: 5.1, chol: 4.6, ldl: 2.7, hdl: 1.4 });
@@ -255,7 +259,7 @@ export function buildSeed(now: number): Snapshot {
       N("n5", "rx", ["Retsept so‘rovi tasdiqlandi", "Запрос по рецепту одобрен", "Prescription request approved"], ["Dorixonadan olishingiz mumkin", "Можно забрать в аптеке", "Ready for pickup at the pharmacy"], "/prescriptions", ago(20, "15:00"), true),
     ],
     sms: [
-      { id: "s1", phone: DEMO_PHONES.patient, key: "lab", text: templates.lab.uz.replace("{clinic}", defaultClinic.name).replace("{link}", "klinika.uz/t/4fk2"), at: ago(1, "10:20") },
+      { id: "s1", phone: DEMO_PHONES.patient, key: "lab", text: templates.lab.uz.replace("{clinic}", defaultClinic.name).replace("{link}", "portal.example/t/4fk2"), at: ago(1, "10:20") },
     ],
     tickets: [{ id: "t1", patientId: "p6", subject: "Kvitansiya", text: "O‘tgan oygi kvitansiyani qayerdan olsam bo‘ladi?", at: ago(1, "13:15"), status: "open" }],
     prefs: { p1: defaultPrefs() },

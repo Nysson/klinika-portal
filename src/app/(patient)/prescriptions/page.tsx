@@ -39,9 +39,9 @@ export default function Rx() {
   };
   return (
     <Page width="max-w-[1100px]" title={t("Retseptlar", "Рецепты", "Prescriptions")} sub={t("Dorilar, qayta yozdirish va eslatmalar", "Лекарства, повторы и напоминания", "Active medications, refills, and reminders")}>
-      <div className="grid gap-5 md:grid-cols-2">{active.map((r) => item(r, false))}</div>
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">{active.map((r) => item(r, false))}</div>
       {!active.length && <Card><Empty icon={Pill} title={t("Faol retsept yo‘q", "Активных рецептов нет", "No active prescriptions")} /></Card>}
-      {old.length > 0 && <><h2 className="mt-8 mb-3 text-lg font-bold">{t("Muddati o‘tganlar", "Истекшие", "Expired")}</h2><div className="grid gap-5 md:grid-cols-2">{old.map((r) => item(r, true))}</div></>}
+      {old.length > 0 && <><h2 className="mt-8 mb-3 text-lg font-bold">{t("Muddati o‘tganlar", "Истекшие", "Expired")}</h2><div className="grid grid-cols-1 gap-5 md:grid-cols-2">{old.map((r) => item(r, true))}</div></>}
       <Modal open={!!send} onClose={() => setSend(null)} title={t("Dorixonaga yuborish", "Отправить в аптеку", "Send to pharmacy")}>
         <div className="space-y-4"><p className="text-sm text-ink2">{send?.name} {send?.dose}</p><Select label={t("Dorixona", "Аптека", "Pharmacy")} value={ph} onChange={(e) => setPh(e.target.value)}>{PHARMACIES.map((x) => <option key={x}>{x}</option>)}</Select><Button full busy={busy} onClick={async () => { if (send && await ask(send, "pharmacy", ph)) setSend(null); }}>{t("Yuborish", "Отправить", "Send")}</Button></div>
       </Modal>

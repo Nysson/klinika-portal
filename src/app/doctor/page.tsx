@@ -20,7 +20,7 @@ export default function Today() {
     return (
       <div key={a.id} className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-xl border border-line p-4">
         <div className="w-16"><p className="text-lg font-extrabold">{fmtTime(a.at)}</p>{dayKey(a.at) !== today && <p className="text-xs text-ink3">{fmtDate(a.at).slice(0, 5)}</p>}</div>
-        <Avatar name={who.name} /><div className="min-w-36 flex-1"><Link href={`/doctor/patients?id=${who.id}`} className="font-semibold hover:underline">{who.name}</Link><p className="text-sm text-ink2">{l(a.reason)}</p></div>
+        <Avatar name={who.name} /><div className="min-w-24 flex-1"><Link href={`/doctor/patients?id=${who.id}`} className="font-semibold hover:underline">{who.name}</Link><p className="text-sm text-ink2">{l(a.reason)}</p></div>
         {a.kind === "video" && <Badge><Video className="mr-1 inline size-3.5" />{t("Video", "Видео", "Video")}</Badge>}<Badge tone={c?.doneAt ? "ok" : "warn"}>{c?.doneAt ? t("Anketa bor", "Анкета есть", "Checked in") : t("Anketa yo‘q", "Без анкеты", "No check-in")}</Badge>
         {act && <Button size="sm" onClick={() => setDone(a)}>{t("Yakunlash", "Завершить", "Complete")}</Button>}
       </div>
@@ -30,7 +30,7 @@ export default function Today() {
   return (
     <Page title={t("Bugun", "Сегодня", "Today")} sub={`${fmtWeekday(today, lang)}, ${fmtDay(today, lang)}`}>
       <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{stat(CalendarDays, mine.length, t("qabul kutyapti", "приемов сегодня", "visits today"), "/doctor/schedule")}{stat(MessageSquare, unread.length, t("yangi xabar", "новых сообщений", "new messages"), "/doctor/messages")}{stat(Pill, rx.length, t("retsept so‘rovi", "запросов рецептов", "Rx requests"), "/doctor/requests")}{stat(ClipboardCheck, p.labs.filter((x) => !x.released && x.doctorId === p.session.userId).length, t("ochilmagan tahlil", "неоткрытых анализов", "unreleased labs"), "/doctor/labs")}</div>
-      <div className="grid items-start gap-6 xl:grid-cols-[1.6fr_1fr]">
+      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[1.6fr_1fr]">
         <div className="space-y-6">
           <Card title={t("Bugungi qabullar", "Приемы на сегодня", "Today's visits")}><div className="space-y-3">{mine.map((a) => row(a, true))}{!mine.length && <Empty icon={CalendarDays} title={t("Bugunga qabul yo‘q", "На сегодня приемов нет", "No visits today")} />}</div></Card>
           <Card title={t("Keyingi kunlar", "Ближайшие дни", "Coming up")}><div className="space-y-3">{next.map((a) => row(a, false))}{!next.length && <p className="text-sm text-ink2">{t("Yozilganlar yo‘q", "Записей нет", "Nothing booked")}</p>}</div></Card>

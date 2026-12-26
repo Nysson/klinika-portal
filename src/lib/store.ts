@@ -85,12 +85,15 @@ export function usePatient() {
 let nowValue = 0;
 const nowSubs = new Set<() => void>();
 let timer: ReturnType<typeof setInterval> | undefined;
-export const useNow = () => useSyncExternalStore(
-  (cb) => {
-    nowSubs.add(cb);
-    timer ??= setInterval(() => { nowValue = Date.now(); nowSubs.forEach((f) => f()); }, 15_000);
-    return () => { nowSubs.delete(cb); if (!nowSubs.size) { clearInterval(timer); timer = undefined; nowValue = 0; } };
-  },
-  () => (nowValue ||= Date.now()),
-  () => 0,
-);
+// Funksiyalar komponentdan tashqarida: aks holda React har chizilishda qayta obuna bo'lib, cheksiz aylanadi
+const subNow = (cb: () => void) => {
+  if (!nowSubs.size) {
+    nowValue = Date.now();
+    timer = setInterval(() => { nowValue = Date.now(); nowSubs.forEach((f) => f()); }, 15_000);
+  }
+  nowSubs.add(cb);
+  return () => { nowSubs.delete(cb); if (!nowSubs.size) clearInterval(timer); };
+};
+const getNow = () => (nowValue ||= Date.now());
+const zero = () => 0;
+export const useNow = () => useSyncExternalStore(subNow, getNow, zero);

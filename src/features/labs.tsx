@@ -44,7 +44,7 @@ export function Trend({ title, data, lines, norm, domain, area }: { title: strin
               <XAxis dataKey="label" {...axis} dy={6} /><YAxis domain={domain} {...axis} />
               {norm && <ReferenceArea y1={Math.max(norm[0], domain[0])} y2={Math.min(norm[1], domain[1])} fill="#10b981" fillOpacity={0.07} />}
               <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid #f0e8e8", fontSize: 13 }} />
-              {area && <Area dataKey={lines[0][0]} tooltipType="none" legendType="none" type="monotone" stroke="none" fill={lines[0][2]} fillOpacity={0.09} />}
+              {area && <Area dataKey={lines[0][0]} tooltipType="none" legendType="none" type="monotone" stroke="none" fill={lines[0][2]} fillOpacity={0.09} isAnimationActive={false} />}
               {lines.map(([k, name, c]) => <Line key={k} dataKey={k} name={name} type="monotone" stroke={c} strokeWidth={2.2} dot={{ r: 3.5, fill: "#fff", strokeWidth: 2 }} isAnimationActive={false} />)}
               {lines.length > 1 && <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 12, paddingTop: 8 }} formatter={(v) => <span style={{ color: "#6b5c5c" }}>{v}</span>} />}
             </ComposedChart>
@@ -60,7 +60,7 @@ export function Trends({ vitals, months }: { vitals: Vital[]; months: number }) 
   const data: Row[] = vitals.filter((v) => Date.parse(v.at) > now - months * 31 * DAY).map((v) => ({ ...v, label: fmtDate(v.at).slice(0, 5) }));
   const w = data.map((d) => Number(d.weight));
   return (
-    <div className="grid gap-5 xl:grid-cols-2">
+    <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
       <Trend title={`${t("Qon bosimi", "Давление", "Blood pressure")}, ${t("mm sim. ust.", "мм рт. ст.", "mmHg")}`} data={data} domain={[50, 150]} lines={[["sys", t("Yuqori", "Верхнее", "Systolic"), "#bc0003"], ["dia", t("Pastki", "Нижнее", "Diastolic"), "#e58a8c"]]} />
       <Trend area title={`${t("Vazn", "Вес", "Weight")}, ${lang === "ru" ? "кг" : "kg"}`} data={data} domain={w.length ? [Math.floor(Math.min(...w)) - 2, Math.ceil(Math.max(...w)) + 2] : [0, 100]} lines={[["weight", t("Vazn", "Вес", "Weight"), "#bc0003"]]} />
       <Trend title={`${t("Glyukoza", "Глюкоза", "Glucose")}, mmol/L`} data={data} domain={[3, 8]} norm={[3.9, 5.9]} lines={[["glucose", t("Glyukoza", "Глюкоза", "Glucose"), "#059669"]]} />

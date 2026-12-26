@@ -29,7 +29,7 @@ export default function Stats() {
         {kpi(t("Tushum", "Поступления", "Collected"), fmtMoney(sum(paid), lang), t("bemorlar to‘lagan", "оплатили пациенты", "paid by patients"))}
         {kpi(t("Yig‘ilmagan qarz", "Задолженность", "Outstanding"), fmtMoney(sum(debt), lang), t(`${debt.length} ta hisob`, `Счетов: ${debt.length}`, `${debt.length} invoices`))}
       </div>
-      {a.length ? <div className="grid gap-5 xl:grid-cols-2">{chart(t("O‘tgan qabullar soni", "Проведенные приемы", "Completed visits"), "visits")}{chart(t("Tushum, ming so‘m", "Поступления, тыс. сум", "Collected, thousand UZS"), "money")}
+      {a.length ? <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">{chart(t("O‘tgan qabullar soni", "Проведенные приемы", "Completed visits"), "visits")}{chart(t("Tushum, ming so‘m", "Поступления, тыс. сум", "Collected, thousand UZS"), "money")}
         <Card className="xl:col-span-2" title={t("Bo‘limlar bo‘yicha", "По отделениям", "By department")}><div className="space-y-3">{depts.map((d) => <div key={d.name} className="grid grid-cols-[110px_1fr_32px] items-center gap-3 text-sm"><span className="truncate">{d.name}</span><span className="h-2.5 rounded-full bg-mutebg"><span className="block h-full rounded-full bg-primary" style={{ width: `${(d.n / top) * 100}%` }} /></span><b className="text-right">{d.n}</b></div>)}</div></Card></div> : <Card><Empty title={t("Bu davrda ma’lumot yo‘q", "За этот период данных нет", "No data for this period")} /></Card>}
     </Page>
   );

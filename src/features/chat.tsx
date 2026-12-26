@@ -20,7 +20,7 @@ export function Chat({ threads, messages, me, notice, onSent, typing, quick, ini
   const list = threads.filter((x) => matches(q, x.name, x.sub, ...of(x).map((m) => l(m.text)))).sort((a, b) => (last(b)?.at ?? "").localeCompare(last(a)?.at ?? ""));
   const cur = threads.find((x) => x.key === open);
   return (
-    <div className={cx(card, "grid h-[calc(100dvh-250px)] min-h-115 overflow-hidden lg:h-[calc(100dvh-270px)] lg:grid-cols-[320px_1fr]")}>
+    <div className={cx(card, "grid grid-cols-[minmax(0,1fr)] h-[calc(100dvh-250px)] min-h-115 overflow-hidden lg:h-[calc(100dvh-270px)] lg:grid-cols-[320px_minmax(0,1fr)]")}>
       <div className={cx("flex min-h-0 flex-col border-line lg:border-r", cur && "max-lg:hidden")}>
         <div className="border-b border-line p-4"><SearchInput value={q} onChange={setQ} placeholder={t("Xabarlardan qidirish", "Поиск в сообщениях", "Search messages...")} /></div>
         <div className="flex-1 overflow-y-auto">

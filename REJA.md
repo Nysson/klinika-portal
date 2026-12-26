@@ -73,7 +73,7 @@ Loyihada bularni takrorlamaymiz:
 
 ## 6. Texnologiya
 
-- Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui, lucide ikonlari, Recharts, next-intl.
+- Next.js (App Router), TypeScript, Tailwind CSS, o'z komponentlarimiz, lucide ikonlari, Recharts.
 - Ma'lumotlar bitta qatlamdan o'tadi. Demoda u brauzer xotirasidan, keyin haqiqiy APIdan oladi. Shuning uchun ikkinchi bosqichda sahifalarni qayta yozish shart emas.
 - 2-bosqich: PostgreSQL, Prisma, telefon raqami va SMS kod bilan kirish, S3-mos fayl ombori, LiveKit (video), Claude API (AI yordamchi), Docker.
 

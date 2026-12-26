@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Klinika bemor portali: demo
 
-## Getting Started
+Bemor, shifokor va admin uchun ishlaydigan demo. Server va baza yo'q: ma'lumot brauzerning o'zida saqlanadi. SMS, to'lov va shifokor bilan video aloqa sinov rejimida. Haqiqiy bemor ma'lumotini kiritmang.
 
-First, run the development server:
+## Ishga tushirish
+
+Node.js 22 kerak.
+
+```bash
+npm install
+```
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Keyin http://localhost:3000 ni oching. Kirish sahifasida "Bemor", "Shifokor" yoki "Admin" tugmasini bosing. Telefon bilan kirish ham ishlaydi, kod `000000`:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Rol | Raqam |
+|---|---|
+| Bemor | +998 90 123 45 67 |
+| Shifokor | +998 90 111 11 11 |
+| Admin | +998 90 222 22 22 |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Internetga qo'yish
 
-## Learn More
+`npm run build` tayyor saytni `out/` papkasiga yig'adi. Uni istalgan statik hostingga yuklash mumkin. Kamera faqat HTTPS manzilda ishlaydi.
 
-To learn more about Next.js, take a look at the following resources:
+## Tekshirish
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run lint && npm run typecheck && npm test && npm run build && npm run e2e
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`e2e` birinchi marta brauzer so'rasa: `npx playwright install chromium`.
 
-## Deploy on Vercel
+## Klinikaga moslash
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Nomi, telefoni, manzili `src/config/clinic.ts` da. Ranglar `src/app/globals.css` boshida. Taqdimot ssenariysi `DEMO.md` da, reja `REJA.md` da.

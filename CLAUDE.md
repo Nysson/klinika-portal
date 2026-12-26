@@ -10,32 +10,35 @@ To'liq reja `REJA.md` da. Dizayn namunalari `dizayn/` papkasida.
 - Prompt noaniq bo'lsa yoki natijani o'zgartiradigan tanlov chiqsa, kod yozishdan oldin savol ber. Mayda narsani o'zing hal qil va qisqa ayt.
 - Faqat so'ralgan qadamni bajar, keyingisini boshlama.
 - Sahifa chizishdan oldin `dizayn/` dagi tegishli rasmni och va qara. Tugagach sahifani brauzerda 1500x980 o'lchamda skrinshot qilib, namuna bilan solishtir va farqlarni tuzat. Keyin 390x844 da ham tekshir.
-- Har qadam oxirida `lint`, `typecheck` va `build` xatosiz o'tsin.
+- Har qadam oxirida `npm run lint`, `typecheck`, `test`, `build` va `e2e` xatosiz o'tsin.
+- Statik eksport sababli `[id]` yo'llari yo'q, `?id=` ishlatiladi (`useSearchParams`, `<Suspense>` ichida).
 - Tugma ishlamasa, uni qo'yma. "Tez orada" degan soxta tugma bo'lmasin.
 - HIPAA va SOC 2 haqida interfeysda, matnda va kodda hech narsa yozma.
 
 ## Texnologiya
 
-Next.js (App Router), TypeScript strict, Tailwind CSS, shadcn/ui, lucide-react, Recharts, TanStack Query, react-hook-form + zod, next-intl, date-fns, Zustand (faqat demo ombor). Paketlarning oxirgi barqaror versiyasini o'rnat va joriy hujjatiga qarab ishlat.
+Next.js 16 (App Router, `output: "export"`), TypeScript strict, Tailwind CSS 4, lucide-react, Recharts, Zustand, jsPDF. Komponentlar o'zimizniki: `src/components/ui`. Test: Vitest va Playwright. Bu Next.js versiyasi eskilaridan farq qiladi: Next'ga xos kod yozishdan oldin `AGENTS.md` dagi ko'rsatmaga qara.
 
 2-bosqichda qo'shiladi: PostgreSQL, Prisma, Better Auth (telefon + SMS kod), S3-mos ombor, LiveKit, Claude API, Docker.
 
 ## Tuzilish
 
 ```
-src/app/[locale]/(public)      ochiq sahifa, kirish
-src/app/[locale]/(patient)     bemor sahifalari
-src/app/[locale]/doctor        shifokor paneli
-src/app/[locale]/admin         admin paneli
+src/app/page.tsx, login/       ochiq sahifa, kirish
+src/app/(patient)              bemor sahifalari
+src/app/doctor                 shifokor paneli
+src/app/admin                  admin paneli
 src/components/ui              asosiy komponentlar
 src/components/shell           sidebar, topbar, mobil menyu
-src/features/<modul>           modulga tegishli komponent va hooklar
-src/services/<modul>           interfeys (types.ts), demo.ts, keyin api.ts
-src/lib                        pul, sana, birlik, ruxsat yordamchilari
-messages/uz.json ru.json en.json
+src/features                   bir nechta sahifa ishlatadigan qismlar
+src/services/types.ts          ma'lumot turlari va PortalApi interfeysi
+src/services/demo              demo: seed, ombor (localStorage), fayllar (IndexedDB)
+src/services/index.ts          qaysi amalga oshirish ishlashi shu yerda tanlanadi
+src/lib                        pul, sana, bo'sh vaqt, PDF, store va hooklar
+tests, e2e                     Vitest va Playwright testlari
 ```
 
-**Asosiy qoida.** Komponent ma'lumotni faqat `src/services` orqali oladi. Har bir servisning bitta interfeysi va ikki amalga oshirilishi bo'ladi: `demo` (Zustand + localStorage, 200-400 ms kechikish) va `api` (2-bosqich). Qaysi biri ishlashini `NEXT_PUBLIC_DATA_MODE=demo|api` hal qiladi. Komponent ichida massiv qilib yozilgan soxta ma'lumot bo'lmasin.
+**Asosiy qoida.** Komponent ma'lumotni faqat `src/services` orqali oladi. Interfeys bitta: `PortalApi`. Hozir uni `demo` bajaradi (localStorage, 200-350 ms kechikish), 2-bosqichda yoniga server klienti yoziladi va `src/services/index.ts` da almashtiriladi. Komponent ichida massiv qilib yozilgan soxta ma'lumot bo'lmasin.
 
 Uchala rol bitta omborni ishlatadi: bemor yozilsa, shifokor o'sha qabulni ko'radi. Boshqa oynadagi o'zgarish `storage` hodisasi bilan yangilanadi. Kim kirgani esa `sessionStorage` da turadi, shunda bitta brauzerning ikki oynasida bemor va shifokor bo'lib kirsa bo'ladi.
 
@@ -108,7 +111,7 @@ Yuklanish (skeleton), bo'sh holat (nima qilish mumkinligi bilan), xato holati (q
 
 ## O'zbekiston qoidalari
 
-- Tillar: `uz` (asosiy, lotin), `ru`, `en`. Hamma matn `messages/` da. Yangi matn uchala tilga birdan qo'shiladi.
+- Tillar: `uz` (asosiy, lotin), `ru`, `en`. Matn joyida yoziladi: `const { t, l } = useT()`, keyin `t("o‘zbekcha", "ruscha", "inglizcha")`. Bittasi unutilsa TypeScript xato beradi. Ma'lumotdagi matn `[uz, ru, en]` uchligi bo'ladi, `l()` bilan chiqadi. Til `localStorage` da, manzilda til bo'lagi yo'q.
 - Pul: butun son, tiyinda saqlanadi. Ko'rinishi `450 000 so‘m`.
 - Sana `30.07.2026`, vaqt `14:00`, hafta dushanbadan, zona `Asia/Tashkent`. Bazada UTC.
 - Telefon `+998 90 123 45 67`.

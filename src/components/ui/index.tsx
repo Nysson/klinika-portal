@@ -85,7 +85,7 @@ export const Inset = ({ label, children, className }: { label: string; children:
 export const Skeleton = () => (
   <div className="mx-auto max-w-7xl animate-pulse space-y-5" role="status" aria-label="...">
     <div className="h-9 w-56 rounded-xl bg-ink/5" /><div className="h-56 rounded-[20px] bg-ink/5" />
-    <div className="grid gap-4 sm:grid-cols-3">{[0, 1, 2].map((i) => <div key={i} className="h-32 rounded-2xl bg-ink/5" />)}</div>
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">{[0, 1, 2].map((i) => <div key={i} className="h-32 rounded-2xl bg-ink/5" />)}</div>
   </div>
 );
 

@@ -27,7 +27,7 @@ export default function Labs() {
       <div className="mb-5"><Pills label={t("Davr", "Период", "Period")} value={m} onChange={setM} items={[["3", t("3 oy", "3 месяца", "3 months")], ["6", t("6 oy", "6 месяцев", "6 months")], ["12", t("1 yil", "1 год", "1 year")]]} /></div>
       <Trends vitals={p.vitals} months={Number(m)} />
       <h2 className="mt-8 mb-3 text-lg font-bold">{t("Alohida natijalar", "Отдельные результаты", "Individual results")}</h2>
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {labs.map((r) => (
           <Card key={r.id} className="flex flex-col">
             <div className="flex items-start justify-between gap-3"><div><h3 className="font-bold">{l(r.name)}</h3><p className="text-xs text-ink3">{fmtDate(r.at)}</p></div><LabBadge r={r} /></div>

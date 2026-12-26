@@ -67,3 +67,6 @@
   background: radial-gradient(60% 45% at 90% 10%, rgba(188, 0, 3, 0.32), transparent 50%), linear-gradient(160deg, #120808, #1a0c0c 45%, #1f1212);
 }
 @utility label-caps { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* Bebas Neue faqat bosh harfli, ruschadagi Oswald ham shunday ko'rinsin */
+.font-display { text-transform: uppercase; }
