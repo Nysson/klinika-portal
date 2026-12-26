@@ -1,69 +1,54 @@
-import Image from "next/image";
+"use client";
+import { ArrowRight, Bell, Building2, CalendarDays, CreditCard, FileText, FlaskConical, FolderHeart, LayoutDashboard, MessageSquare, Phone, Pill, Plus, Shield, Stethoscope, Users, Video } from "lucide-react";
+import type { ReactNode } from "react";
+import { defaultClinic } from "@/config/clinic";
+import { LangSwitch } from "@/components/shell/providers";
+import { LinkBtn, card, cx } from "@/components/ui";
+import { useStore, useT } from "@/lib/store";
 
-export default function Home() {
+const wrap = "mx-auto w-full max-w-6xl px-5 sm:px-8";
+const Head = ({ eye, children, dark }: { eye: string; children: ReactNode; dark?: boolean }) => <div className="mb-10"><p className={cx("mb-3 text-xs font-extrabold tracking-[.14em] uppercase", dark ? "text-[#f5a0a2]" : "text-deep")}>{eye}</p><h2 className="max-w-3xl font-display text-4xl leading-none tracking-wide sm:text-6xl">{children}</h2></div>;
+
+export default function Landing() {
+  const { t } = useT();
+  const clinic = useStore((s) => s.db?.clinic) ?? defaultClinic;
+  const cta = t("Demoni ko‘rish", "Открыть демо", "Open the demo");
+  const modules: [typeof Pill, string, string][] = [
+    [LayoutDashboard, t("Bosh sahifa", "Главная", "Dashboard"), t("Holat, eslatma, qarz", "Показатели, напоминания, баланс", "Health summary, reminders, balance")],
+    [CalendarDays, t("Qabullar", "Приемы", "Appointments"), t("Kalendar va yozilish", "Календарь и запись", "Calendar and booking")],
+    [Stethoscope, t("Shifokorlar", "Врачи", "Doctors"), t("Narx va bo‘sh vaqt", "Цены и свободное время", "Prices and open times")],
+    [FolderHeart, t("Tibbiy tarix", "Медкарта", "Records"), t("Tashrif va tashxislar", "Визиты и диагнозы", "Visits and notes")],
+    [FlaskConical, t("Tahlillar", "Анализы", "Lab results"), t("Grafik va izoh", "Графики и комментарии", "Trends and comments")],
+    [Pill, t("Retseptlar", "Рецепты", "Prescriptions"), t("Uzaytirish va eslatma", "Продление и напоминания", "Refills and reminders")],
+    [MessageSquare, t("Xabarlar", "Сообщения", "Messages"), t("Shifokor bilan yozishma", "Переписка с врачом", "Chat with your doctor")],
+    [CreditCard, t("To‘lovlar", "Оплата", "Billing"), t("To‘lov va kvitansiya", "Оплата и квитанции", "Pay and get receipts")],
+    [Shield, t("Sug‘urta", "Страховка", "Insurance"), t("Polis va limit", "Полис и лимит", "Policy and limits")],
+    [Users, t("Oila", "Семья", "Family"), t("Bola va ota-ona kabineti", "Кабинеты детей и родителей", "Profiles for dependents")],
+    [FileText, t("Hujjatlar", "Документы", "Documents"), t("Anketa va fayllar", "Анкеты и файлы", "Forms and uploads")],
+    [Video, t("Check-in va video", "Анкета и видео", "Check-in & video"), t("Anketa va masofaviy qabul", "Анкета и удаленный прием", "Forms and telehealth")],
+  ];
+  const without = [t("Har o‘zgarish uchun telefon qilish", "Звонок ради каждого изменения", "A phone call for every change"), t("Qog‘oz tahlil va retsept", "Бумажные анализы и рецепты", "Paper labs and prescriptions"), t("Yo‘qolgan xabarlar", "Потерянные сообщения", "Lost messages"), t("Registratura bir xil savollar bilan band", "Регистратура занята одними и теми же вопросами", "Front desk stuck on routine questions"), t("Kutilmagan hisob, kech to‘lov", "Неожиданные счета, поздняя оплата", "Billing surprises, late payments")];
+  const withP = [t("Kunning istalgan vaqtida yozilish va ko‘chirish", "Запись и перенос в любое время", "Book and reschedule at any hour"), t("Tahlil tayyor bo‘lishi bilan onlayn", "Анализы онлайн сразу после готовности", "Labs online as soon as they are released"), t("Shifokor bilan yozishma tarixi saqlanadi", "История переписки с врачом сохраняется", "Doctor messages with full history"), t("SMS va portal bildirishnomalari", "Уведомления по SMS и на портале", "Alerts by SMS and in the portal"), t("Hisob va sug‘urta ko‘z oldida", "Счета и страховка на виду", "Bills and insurance in plain view")];
+  const steps: [string, string][] = [[t("Qabuldan oldin", "До приема", "Before the visit"), t("SMS eslatma, onlayn yozilish, anketa, polis tekshiruvi.", "SMS-напоминание, онлайн-запись, анкета, проверка полиса.", "SMS reminders, online booking, check-in form, policy check.")], [t("Qabul paytida", "Во время приема", "During care"), t("Video qabul, xabarlar, dorilar ro‘yxati, oila kabinetlari.", "Видеоприем, сообщения, список лекарств, кабинеты семьи.", "Video visits, messages, medication list, family profiles.")], [t("Qabuldan keyin", "После приема", "After the visit"), t("Tahlil haqida SMS, tibbiy tarix, retseptni uzaytirish, to‘lov.", "SMS об анализах, медкарта, продление рецепта, оплата.", "Lab alerts, records, refills and payment.")]];
+  const clinicWins: [string, string][] = [[t("Qo‘ng‘iroq kamayadi", "Меньше звонков", "Fewer calls"), t("Yozilish va anketani bemorning o‘zi to‘ldiradi.", "Пациент сам записывается и заполняет анкету.", "Patients book and fill in forms themselves.")], [t("Kelmay qolish kamayadi", "Меньше неявок", "Fewer no-shows"), t("Eslatma qabuldan 24 va 2 soat oldin ketadi.", "Напоминания уходят за 24 и за 2 часа.", "Reminders go out 24 and 2 hours before.")], [t("To‘lov tezlashadi", "Быстрее оплата", "Faster payment"), t("Hisob SMSda keladi, telefondan to‘lanadi.", "Счет приходит по SMS, оплата с телефона.", "Invoices arrive by SMS and are paid by phone.")], [t("Shifokor tayyor keladi", "Врач подготовлен", "Prepared doctors"), t("Anketa va shikoyat qabuldan oldin ko‘rinadi.", "Анкета и жалобы видны до приема.", "Forms and complaints are visible before the visit.")], [t("Klinika zamonaviy ko‘rinadi", "Современный образ", "A modern clinic"), t("Bemor hamma ishini telefondan qiladi.", "Пациент делает все с телефона.", "Patients do everything from their phone.")]];
+  const patientWins = [t("Istalgan payt yozilish", "Запись в любое время", "Book anytime"), t("Kerakli paytda SMS", "SMS, когда нужно", "A text when it matters"), t("Shifokorga to‘g‘ridan-to‘g‘ri yozish", "Прямая связь с врачом", "Direct line to your doctor"), t("To‘liq tibbiy tarix", "Полная медкарта", "Your full medical history"), t("Tushunarli hisob", "Понятные счета", "Bills you can follow"), t("Navbatsiz anketa", "Анкета без очереди", "No clipboard in the lobby")];
+  const list = (a: string[], light?: boolean) => <ul>{a.map((x) => <li key={x} className={cx("flex gap-3 border-b py-3 text-[15px] last:border-0", light ? "border-white/20" : "border-line text-ink2")}><span aria-hidden className={light ? "text-white" : "text-primary"}>▸</span>{x}</li>)}</ul>;
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="bg-bg">
+      <div className="grad-dark text-white">
+        <header className={cx(wrap, "flex items-center justify-between gap-3 py-5")}><span className="flex min-w-0 items-center gap-3 font-bold"><span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary shadow-red"><Plus className="size-4" strokeWidth={3} /></span><span className="truncate max-sm:hidden">{clinic.name}</span></span><div className="flex items-center gap-3"><LangSwitch dark /><LinkBtn href="/login" variant="white">{t("Kirish", "Войти", "Sign in")}</LinkBtn></div></header>
+        <div className={cx(wrap, "grid items-center gap-10 pt-10 pb-20 lg:grid-cols-[1fr_1.15fr] lg:pt-16 lg:pb-28")}>
+          <div><p className="mb-4 text-xs font-extrabold tracking-[.14em] text-[#f5a0a2] uppercase">{t("Bemor portali", "Портал пациента", "Patient portal")}</p><h1 className="font-display text-6xl leading-[0.94] tracking-wide sm:text-7xl">{t("Klinika bemorga bir qo‘l masofada", "Клиника на расстоянии одного касания", "The digital bridge between patients & the clinic")}</h1><p className="mt-6 max-w-lg text-lg leading-relaxed text-white/80">{t("Qabulga yozilish, shifokor bilan yozishma, tahlil, retsept, to‘lov, SMS eslatma va onlayn anketa bitta joyda.", "Запись на прием, переписка с врачом, анализы, рецепты, оплата, SMS-напоминания и онлайн-анкета в одном месте.", "Booking, doctor messaging, labs, prescriptions, billing, SMS alerts and digital check-in in one place.")}</p><LinkBtn href="/login" className="mt-8 h-13 px-6 text-base">{cta}<ArrowRight className="size-5" /></LinkBtn></div>
+          <img src="/dashboard.webp" width={1500} height={980} alt={t("Portalning bosh sahifasi", "Главная страница портала", "Portal dashboard")} className="w-full rounded-2xl border border-white/10 shadow-2xl" />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </div>
+      <section className={cx(wrap, "py-20")}><Head eye={t("Portal nima", "Что это", "What it is")}>{t("Bitta kabinet, uch tomonga foyda", "Один кабинет, польза троим", "One workspace for every patient interaction")}</Head><div className="grid gap-5 md:grid-cols-3">{([[Users, t("Bemorga", "Пациенту", "For patients"), t("Yozilish, tahlil, retsept va to‘lov uchun navbat kutmaydi.", "Не ждет очереди ради записи, анализов, рецептов и оплаты.", "Book, review results, refill and pay without a phone queue.")], [Stethoscope, t("Shifokorga", "Врачу", "For clinicians"), t("Xabar, tahlil va tarix bitta bemor kartasida turadi.", "Сообщения, анализы и история в одной карточке пациента.", "Messages, labs and history sit in one patient chart.")], [Building2, t("Klinikaga", "Клинике", "For the clinic"), t("Eslatma o‘zi ketadi, to‘lov tezroq yig‘iladi.", "Напоминания уходят сами, оплата поступает быстрее.", "Reminders run themselves and payments come in sooner.")]] as const).map(([I, a, b], i) => <div key={a} className={cx("rounded-2xl p-6 shadow-card", i === 2 ? "grad-red text-white" : "border border-line bg-white")}><I className={cx("mb-4 size-6", i !== 2 && "text-primary")} /><h3 className="text-lg font-bold">{a}</h3><p className={cx("mt-2 leading-relaxed", i === 2 ? "text-white/90" : "text-ink2")}>{b}</p></div>)}</div></section>
+      <section className={cx(wrap, "pb-20")}><Head eye={t("Muammo", "Проблема", "The gap")}>{t("Davolash zamonaviy, aloqa esa hali telefon orqali", "Лечение современное, а связь все еще по телефону", "Care is clinical. Communication is still analog.")}</Head><div className="grid items-center gap-5 lg:grid-cols-[1fr_auto_1fr]"><div className={cx(card, "p-6")}><h3 className="mb-2 text-lg font-bold">{t("Portalsiz", "Без портала", "Without a portal")}</h3>{list(without)}</div><span aria-hidden className="mx-auto grid size-13 place-items-center rounded-full bg-primary font-display text-2xl text-white shadow-red">VS</span><div className="grad-red rounded-2xl p-6 text-white shadow-red"><h3 className="mb-2 text-lg font-bold">{t("Portal bilan", "С порталом", "With the portal")}</h3>{list(withP, true)}</div></div></section>
+      <section className="grad-dark py-20 text-white"><div className={wrap}><Head dark eye={t("Qanday ishlaydi", "Как это работает", "How it works")}>{t("Aloqa qabuldan qabulgacha uzilmaydi", "Связь не прерывается между приемами", "From episodic visits to a continuous relationship")}</Head><ol className="grid gap-5 md:grid-cols-3">{steps.map(([a, b], i) => <li key={a} className="rounded-2xl border border-white/10 bg-white/5 p-6"><span className="font-display text-4xl text-[#ff7376]">0{i + 1}</span><h3 className="mt-2 text-lg font-bold">{a}</h3><p className="mt-2 leading-relaxed text-white/75">{b}</p></li>)}</ol></div></section>
+      <section className={cx(wrap, "py-20")}><Head eye={t("Imkoniyatlar", "Возможности", "Capabilities")}>{t("Bemorga kerak 12 ta bo‘lim", "12 разделов для пациента", "Every patient journey, covered")}</Head><div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">{modules.map(([I, a, b]) => <div key={a} className={cx(card, "p-4 sm:p-5")}><I className="mb-3 size-5 text-primary" /><h3 className="font-bold">{a}</h3><p className="mt-1 text-sm text-ink2">{b}</p></div>)}</div></section>
+      <section className={cx(wrap, "pb-20")}><Head eye={t("Klinikaga foydasi", "Выгода клиники", "Business case")}>{t("Klinika nima yutadi", "Что получает клиника", "Why clinics win with this portal")}</Head><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-6">{clinicWins.map(([a, b], i) => <div key={a} className={cx(card, "p-6", i < 3 ? "lg:col-span-2" : "lg:col-span-3")}><span className="font-display text-4xl text-primary">0{i + 1}</span><h3 className="mt-2 font-bold">{a}</h3><p className="mt-1 text-ink2">{b}</p></div>)}</div></section>
+      <section className={cx(wrap, "pb-20")}><Head eye={t("Bemorga foydasi", "Выгода пациента", "Patient value")}>{t("Bemorning vaqti tejaladi", "Время пациента сохранено", "Care that respects their time")}</Head><ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{patientWins.map((x, i) => <li key={x} className="flex items-center gap-4 rounded-2xl border border-line bg-white p-5 font-bold"><span className="grid size-9 shrink-0 place-items-center rounded-xl bg-soft text-sm text-deep">{i + 1}</span>{x}</li>)}</ol></section>
+      <section className="grad-dark py-20 text-white"><div className={cx(wrap, "text-center")}><h2 className="mx-auto max-w-3xl font-display text-5xl leading-none tracking-wide sm:text-7xl">{t("Bemor klinika bilan doim aloqada bo‘lsin", "Пусть пациент всегда будет на связи с клиникой", "Make every patient feel connected to the clinic")}</h2><LinkBtn href="/login" className="mt-8 h-13 px-6 text-base">{cta}<ArrowRight className="size-5" /></LinkBtn><p className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-white/75"><a href={`tel:${clinic.phone.replace(/\s/g, "")}`} className="flex items-center gap-2 py-2"><Phone className="size-4" />{clinic.phone}</a><span>{clinic.address}</span><span>{clinic.hours}</span></p><p className="mt-2 flex items-center justify-center gap-2 text-xs text-white/65"><Bell className="size-3.5" />{t("Bu demo. Ma’lumotlar o‘ylab topilgan.", "Это демо. Данные вымышлены.", "This is a demo. All data is fictional.")}</p></div></section>
     </div>
   );
 }

@@ -1,26 +1,69 @@
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/playfair-display";
+@import "@fontsource-variable/oswald";
+@import "@fontsource/instrument-serif";
+@import "@fontsource/bebas-neue";
+@import "@fontsource/ibm-plex-mono/500.css";
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-primary: #bc0003;
+  --color-deep: #9a0002;
+  --color-soft: #fff5f5;
+  --color-bg: #faf8f8;
+  --color-inset: #f8fafc;
+  --color-ink: #1a1212;
+  --color-ink2: #6b5c5c;
+  --color-ink3: #756868;
+  --color-line: #f0e8e8;
+  --color-line2: #e4d9d9;
+  --color-navy: #0f172b;
+  --color-danger: #e7000b;
+  --color-ok: #007a55;
+  --color-okbg: #ecfdf5;
+  --color-warn: #a94400;
+  --color-warnbg: #fffbeb;
+  --color-mute: #45556c;
+  --color-mutebg: #f1f5f9;
+  /* Kirill harflari yo'q shriftlar uchun ikkinchi shrift ishga tushadi */
+  --font-sans: "Manrope Variable", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", "Playfair Display Variable", serif;
+  --font-display: "Bebas Neue", "Oswald Variable", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  --shadow-card: 0 8px 24px rgba(26, 18, 18, 0.05);
+  --shadow-red: 0 8px 18px rgba(188, 0, 3, 0.22);
+  --animate-in: in 0.2s ease;
+  @keyframes in { from { opacity: 0; transform: translateY(6px); } }
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@layer base {
+  html { color: var(--color-ink); background: var(--color-bg); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  html[lang="ru"] { --font-display: "Oswald Variable", sans-serif; }
+  button, select, [role="button"], label { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+  ::placeholder { color: #857777; opacity: 1; }
+  dialog::backdrop { background: rgba(26, 12, 12, 0.45); backdrop-filter: blur(2px); }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@utility app-bg {
+  background:
+    radial-gradient(60% 45% at 100% 0%, rgba(188, 0, 3, 0.05), transparent 70%),
+    radial-gradient(45% 30% at 50% 100%, rgba(255, 90, 90, 0.09), transparent 70%),
+    var(--color-bg);
 }
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility grad-hero {
+  background:
+    radial-gradient(45% 90% at 88% 25%, rgba(255, 255, 255, 0.13), transparent 70%),
+    linear-gradient(160deg, #bc0003 0%, #bc0003 50%, #580101 100%);
 }
+@utility grad-red { background: linear-gradient(145deg, #bc0003, #7a0002); }
+@utility grad-policy {
+  background: radial-gradient(40% 70% at 92% 25%, rgba(188, 0, 3, 0.38), transparent 75%), linear-gradient(150deg, #10192d, #1c2a40 50%, #4f0708);
+}
+@utility grad-video { background: linear-gradient(160deg, #12172a, #500203 50%, #1f283b); }
+@utility grad-dark {
+  background: radial-gradient(60% 45% at 90% 10%, rgba(188, 0, 3, 0.32), transparent 50%), linear-gradient(160deg, #120808, #1a0c0c 45%, #1f1212);
+}
+@utility label-caps { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
