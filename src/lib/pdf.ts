@@ -3,7 +3,7 @@ import { useStore } from "./store";
 /** Kirill va o‘zbek harflari uchun Manrope PDFga joylanadi. */
 let fonts: Promise<string[]> | null = null;
 const load = async (w: number) => {
-  const r = await fetch(`/fonts/manrope-${w}.ttf`);
+  const r = await fetch(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/fonts/manrope-${w}.ttf`);
   if (!r.ok) throw new Error("font");
   const b = new Uint8Array(await r.arrayBuffer());
   let s = "";

@@ -26,6 +26,8 @@ Keyin http://localhost:3000 ni oching. Kirish sahifasida "Bemor", "Shifokor" yok
 
 `npm run build` tayyor saytni `out/` papkasiga yig'adi. Uni istalgan statik hostingga yuklash mumkin. Kamera faqat HTTPS manzilda ishlaydi.
 
+GitHub Pages sozlangan (`.github/workflows/pages.yml`). Bir marta yoqiladi: Settings, Pages, Source: **GitHub Actions**. Keyin Actions, "Demoni GitHub Pages'ga chiqarish", **Run workflow**. Shundan so'ng har push o'zi yangilaydi. Yopiq repoda Pages pullik tarif talab qiladi.
+
 ## Tekshirish
 
 ```bash
